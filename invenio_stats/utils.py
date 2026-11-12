@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2016-2018 CERN.
+# SPDX-FileCopyrightText: 2016-2026 CERN.
 # SPDX-FileCopyrightText: 2022 TU Wien.
 # SPDX-License-Identifier: MIT
 
@@ -10,7 +10,6 @@ from math import ceil
 
 from flask import current_app, request, session
 from flask_login import current_user
-from geolite2 import geolite2
 from invenio_cache import current_cache
 from invenio_search.engine import dsl
 
@@ -77,13 +76,6 @@ def get_bucket_size(client, index, agg_field, start_date=None, end_date=None):
 
     # NOTE: we increase the count by 10% in order to be safe
     return int(ceil(unique_values * 1.1))
-
-
-def get_geoip(ip):
-    """Lookup country for IP address."""
-    reader = geolite2.reader()
-    ip_data = reader.get(ip) or {}
-    return ip_data.get("country", {}).get("iso_code")
 
 
 def get_user():

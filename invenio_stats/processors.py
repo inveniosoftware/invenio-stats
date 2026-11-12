@@ -13,12 +13,13 @@ from time import mktime
 from counter_robots import is_machine, is_robot
 from dateutil import parser
 from flask import current_app
+from invenio_accounts.geolocation import ip2country
 from invenio_base.utils import obj_or_import_string
 from invenio_search import current_search_client
 from invenio_search.engine import search
 from invenio_search.utils import prefix_index
 
-from .utils import get_anonymization_salt, get_geoip
+from .utils import get_anonymization_salt
 
 
 def anonymize_user(doc):
@@ -45,7 +46,7 @@ def anonymize_user(doc):
     """
     ip = doc.pop("ip_address", None)
     if ip:
-        doc.update({"country": get_geoip(ip)})
+        doc.update({"country": ip2country(ip)})
 
     user_id = doc.pop("user_id", "")
     session_id = doc.pop("session_id", "")
