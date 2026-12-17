@@ -8,6 +8,27 @@
 Changes
 =======
 
+Version v7.1.0 (released 2026-12-17)
+
+- chore(deps): replace outdated maxminddb dependency with IPtoCC
+    maxminddb-geolite2 ships a 2018 database that is never updated.
+    Country lookup now comes from invenio_accounts.geolocation.ip2country,
+    which uses IPtoCC by default and can read a MaxMind DB file through
+    ACCOUNTS_GEOIP_DB_PATH. Stats and accounts share one lookup and one
+    setting.
+
+    - remove get_geoip and the geolite2/iptocc dependencies
+    - depend on invenio-accounts directly (was only a test dependency)
+    - geolocation tests now live in invenio-accounts
+
+- build: bump min required Python to 3.11
+    * This PR implements [RFC 109](https://github.com/inveniosoftware/rfcs/blob/master/rfcs/rdm-0109-python-versions.md).
+      As a non-InvenioRDM-specific module, this repo's minimum
+      Python version is raised to 3.11
+      (lowest officially supported version).
+
+- chore(tests): bump dependencies
+
 Version v7.0.2 (released 2026-08-04)
 
 - fix(build): include mo files
